@@ -8,7 +8,7 @@ Cette fonctionnalité permet de configurer les utilitaires fournis par le buildp
 
 ## Comportement
 
-1. Le buildpack continue de prendre en charge Linux amd64 avec glibc uniquement. Les cibles non prises en charge ne sont pas détectées.
+1. Le buildpack continue de prendre en charge Linux amd64 avec glibc uniquement. Pour sélectionner `librsvg`, `poppler`, `libvips-tools` ou `ffmpeg`, l’image CNB de build doit fournir `apt-get` et `dpkg-deb` ainsi que les paquets requis dans ses dépôts APT. L’image d’exécution doit utiliser la même distribution et la même version, avec une libc compatible. Une image de build ne fournissant pas les outils APT requis n’est pas détectée si une bibliothèque native est sélectionnée.
 2. `BP_MTL_OPTIONS` définit la sélection. Si la variable est absente ou vide, aucune bibliothèque n’est sélectionnée et la détection renvoie « non applicable » (`100`). Si aucun autre groupe de buildpacks ne peut prendre en charge l’application, la détection globale CNB échoue.
 3. Si l’unique entrée non vide est `all`, toutes les bibliothèques prises en charge sont sélectionnées : `exiftool`, `librsvg`, `poppler`, `libvips-tools` et `ffmpeg`.
 4. Toute autre valeur non vide est une liste de noms de bibliothèques séparés par des points-virgules. Les noms sont sensibles à la casse et doivent correspondre exactement aux identifiants minuscules de la liste ci-dessus. Les espaces au début et à la fin sont supprimés, les entrées vides sont ignorées et les doublons n’ont aucun effet.

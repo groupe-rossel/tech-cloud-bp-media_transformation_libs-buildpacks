@@ -5,6 +5,10 @@ set -euo pipefail
 
 PLATFORM_DIR="${1:-}"
 PLAN_PATH="${2:?CNB build plan path required as \$2}"
+BUILDPACK_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+
+# shellcheck disable=SC1091
+source "${BUILDPACK_ROOT}/scripts/resolve-options.sh"
 
 echo "---> Detecting ExifTool Buildpack"
 
@@ -33,13 +37,30 @@ fi
 # Optional platform env dir is unused today; keep arg for CNB contract clarity.
 : "${PLATFORM_DIR}"
 
-cat > "${PLAN_PATH}" <<'PLAN'
-[[provides]]
-name = "exiftool"
+if ! mtl_resolve_options; then
+  exit 1
+fi
 
-[[requires]]
-name = "exiftool"
-PLAN
+if ((${#MTL_SELECTED_OPTIONS[@]} == 0)); then
+  echo "-----> Skipping: BP_MTL_OPTIONS is empty"
+  exit 100
+fi
 
-echo "-----> ExifTool Buildpack detected (linux/amd64/glibc)"
+for option in "${MTL_SELECTED_OPTIONS[@]}"; do
+  if [[ "${option}" != "exiftool" ]]; then
+    if ! command -v apt-get >/dev/null 2>&1 || ! command -v dpkg-deb >/dev/null 2>&1; then
+      echo "-----> Skipping: '${option}' requires apt-get and dpkg-deb"
+      exit 100
+    fi
+    break
+  fi
+done
+
+: > "${PLAN_PATH}"
+for option in "${MTL_SELECTED_OPTIONS[@]}"; do
+  printf '[[provides]]\nname = "%s"\n\n[[requires]]\nname = "%s"\n\n' \
+    "${option}" "${option}" >> "${PLAN_PATH}"
+done
+
+echo "-----> Selected libraries: ${MTL_SELECTED_OPTIONS[*]}"
 exit 0

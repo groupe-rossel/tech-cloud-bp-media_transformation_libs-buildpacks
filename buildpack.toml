@@ -1,9 +1,9 @@
 api = "0.8"
 
 [buildpack]
-id = "be.rossel.tech.exiftool"
-version = "0.1.1"
-name = "ExifTool Buildpack"
+id = "be.rossel.tech.media-transformation-libraries"
+version = "0.2.0"
+name = "ExifTool and Media Libraries Buildpack"
 
 [[targets]]
 os = "linux"
