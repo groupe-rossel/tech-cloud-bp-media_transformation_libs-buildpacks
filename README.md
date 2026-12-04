@@ -35,8 +35,8 @@ No full version/SHA pin in `scripts/install-exiftool.sh`. New binary releases ar
 Download pattern (after resolution):
 
 ```text
-https://github.com/groupe-rossel/tech-cloud-bp-exiftool-buildpacks/releases/download/<version>/exiftool-amd64-glibc
-https://github.com/groupe-rossel/tech-cloud-bp-exiftool-buildpacks/releases/download/<version>/SHA256SUMS
+https://github.com/groupe-rossel/tech-cloud-bp-media_transformation_libs-buildpacks/releases/download/<version>/exiftool-amd64-glibc
+https://github.com/groupe-rossel/tech-cloud-bp-media_transformation_libs-buildpacks/releases/download/<version>/SHA256SUMS
 ```
 
 ## Binary release pipeline
