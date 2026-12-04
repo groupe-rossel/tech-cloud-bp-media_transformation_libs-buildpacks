@@ -27,7 +27,7 @@ Différences principales par rapport à ce dépôt tiers :
 URL de téléchargement :
 
 ```text
-https://github.com/groupe-rossel/tech-cloud-bp-exiftool-buildpacks/releases/download/<version>/exiftool-amd64-glibc
+https://github.com/groupe-rossel/tech-cloud-bp-media_transformation_libs-buildpacks/releases/download/<version>/exiftool-amd64-glibc
 ```
 
 ## Fichiers
@@ -125,9 +125,9 @@ Il n’y a pas de pin SHA dans `bin/build` : le checksum vient toujours de `SHA2
 ```sh
 VERSION=13.59
 curl -fsSL -O \
-  "https://github.com/groupe-rossel/tech-cloud-bp-exiftool-buildpacks/releases/download/${VERSION}/exiftool-amd64-glibc"
+  "https://github.com/groupe-rossel/tech-cloud-bp-media_transformation_libs-buildpacks/releases/download/${VERSION}/exiftool-amd64-glibc"
 curl -fsSL -O \
-  "https://github.com/groupe-rossel/tech-cloud-bp-exiftool-buildpacks/releases/download/${VERSION}/SHA256SUMS"
+  "https://github.com/groupe-rossel/tech-cloud-bp-media_transformation_libs-buildpacks/releases/download/${VERSION}/SHA256SUMS"
 sha256sum -c SHA256SUMS
 chmod +x exiftool-amd64-glibc
 ./exiftool-amd64-glibc -ver

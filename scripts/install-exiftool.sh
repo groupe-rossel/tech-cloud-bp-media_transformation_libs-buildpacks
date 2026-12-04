@@ -2,7 +2,7 @@
 set -euo pipefail
 
 LAYERS_DIR="${1:?CNB layers directory required as \$1}"
-EXIFTOOL_BIN_REPO="groupe-rossel/tech-cloud-bp-exiftool-buildpacks"
+EXIFTOOL_BIN_REPO="groupe-rossel/tech-cloud-bp-media_transformation_libs-buildpacks"
 EXIFTOOL_BIN_ASSET="exiftool-amd64-glibc"
 LAYER_NAME="exiftool"
 EXIFTOOL_LAYER="${LAYERS_DIR}/${LAYER_NAME}"
